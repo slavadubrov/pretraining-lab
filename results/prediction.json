@@ -1,0 +1,301 @@
+{
+  "torch": "2.15.0",
+  "seed": 42,
+  "fixture_sha256": "4cf8b7e42a46dbba45f087267298121a0a2cc72f568b6e8b29921c6ecd152765",
+  "vocab": [
+    "<eos>",
+    ".",
+    "The",
+    "We",
+    "and",
+    "boiling",
+    "depends",
+    "measured",
+    "of",
+    "on",
+    "point",
+    "pressure",
+    "recorded",
+    "temperature",
+    "the",
+    "water"
+  ],
+  "shifted": {
+    "parameters": 18704,
+    "train_targets": 18,
+    "validation_targets": 37,
+    "mask_max_delta": {
+      "causal": 0.0,
+      "unmasked": 0.23008735477924347
+    },
+    "measurements": [
+      {
+        "step": 0,
+        "objective": 2.8612027168273926,
+        "next_train": 2.8612027168273926,
+        "next_validation": 2.842294692993164,
+        "p_depends": 0.029865410178899765,
+        "top": "measured"
+      },
+      {
+        "step": 1,
+        "objective": 2.015732765197754,
+        "next_train": 2.015732765197754,
+        "next_validation": 2.5690910816192627,
+        "p_depends": 0.08779997378587723,
+        "top": "the"
+      },
+      {
+        "step": 2,
+        "objective": 1.3974664211273193,
+        "next_train": 1.3974664211273193,
+        "next_validation": 2.442272424697876,
+        "p_depends": 0.20399883389472961,
+        "top": "depends"
+      },
+      {
+        "step": 4,
+        "objective": 0.6799423694610596,
+        "next_train": 0.6799423694610596,
+        "next_validation": 2.367295742034912,
+        "p_depends": 0.4397772252559662,
+        "top": "depends"
+      },
+      {
+        "step": 8,
+        "objective": 0.21652372181415558,
+        "next_train": 0.21652372181415558,
+        "next_validation": 2.43353533744812,
+        "p_depends": 0.7488664388656616,
+        "top": "depends"
+      },
+      {
+        "step": 12,
+        "objective": 0.08834800124168396,
+        "next_train": 0.08834800124168396,
+        "next_validation": 2.5702152252197266,
+        "p_depends": 0.8799465894699097,
+        "top": "depends"
+      },
+      {
+        "step": 16,
+        "objective": 0.04059325531125069,
+        "next_train": 0.04059325531125069,
+        "next_validation": 2.7328553199768066,
+        "p_depends": 0.9446661472320557,
+        "top": "depends"
+      },
+      {
+        "step": 20,
+        "objective": 0.01986006647348404,
+        "next_train": 0.01986006647348404,
+        "next_validation": 2.948765993118286,
+        "p_depends": 0.9744890332221985,
+        "top": "depends"
+      },
+      {
+        "step": 24,
+        "objective": 0.011048617772758007,
+        "next_train": 0.011048617772758007,
+        "next_validation": 3.175180196762085,
+        "p_depends": 0.9867960214614868,
+        "top": "depends"
+      },
+      {
+        "step": 28,
+        "objective": 0.006992143113166094,
+        "next_train": 0.006992143113166094,
+        "next_validation": 3.3558337688446045,
+        "p_depends": 0.9911537766456604,
+        "top": "depends"
+      },
+      {
+        "step": 32,
+        "objective": 0.004874447360634804,
+        "next_train": 0.004874447360634804,
+        "next_validation": 3.51994252204895,
+        "p_depends": 0.9935386776924133,
+        "top": "depends"
+      },
+      {
+        "step": 36,
+        "objective": 0.0036827027797698975,
+        "next_train": 0.0036827027797698975,
+        "next_validation": 3.6715071201324463,
+        "p_depends": 0.9950252175331116,
+        "top": "depends"
+      },
+      {
+        "step": 40,
+        "objective": 0.002956828335300088,
+        "next_train": 0.002956828335300088,
+        "next_validation": 3.7670559883117676,
+        "p_depends": 0.99613356590271,
+        "top": "depends"
+      },
+      {
+        "step": 48,
+        "objective": 0.002172565320506692,
+        "next_train": 0.002172565320506692,
+        "next_validation": 3.864243745803833,
+        "p_depends": 0.997186005115509,
+        "top": "depends"
+      },
+      {
+        "step": 56,
+        "objective": 0.001773300115019083,
+        "next_train": 0.001773300115019083,
+        "next_validation": 3.9166078567504883,
+        "p_depends": 0.9976928234100342,
+        "top": "depends"
+      },
+      {
+        "step": 64,
+        "objective": 0.0015395721420645714,
+        "next_train": 0.0015395721420645714,
+        "next_validation": 3.9488730430603027,
+        "p_depends": 0.9979795813560486,
+        "top": "depends"
+      }
+    ]
+  },
+  "unshifted": {
+    "parameters": 18704,
+    "train_targets": 18,
+    "validation_targets": 37,
+    "mask_max_delta": {
+      "causal": 0.0,
+      "unmasked": 0.23008735477924347
+    },
+    "measurements": [
+      {
+        "step": 0,
+        "objective": 3.0524089336395264,
+        "next_train": 2.8612027168273926,
+        "next_validation": 2.842294692993164,
+        "p_depends": 0.029865410178899765,
+        "top": "measured"
+      },
+      {
+        "step": 1,
+        "objective": 2.1629624366760254,
+        "next_train": 2.772388458251953,
+        "next_validation": 2.819969415664673,
+        "p_depends": 0.03096834570169449,
+        "top": "the"
+      },
+      {
+        "step": 2,
+        "objective": 1.4885011911392212,
+        "next_train": 2.806647777557373,
+        "next_validation": 2.9101059436798096,
+        "p_depends": 0.039633847773075104,
+        "top": "water"
+      },
+      {
+        "step": 4,
+        "objective": 0.7089678049087524,
+        "next_train": 3.1216623783111572,
+        "next_validation": 3.179013729095459,
+        "p_depends": 0.042164869606494904,
+        "top": "water"
+      },
+      {
+        "step": 8,
+        "objective": 0.22881725430488586,
+        "next_train": 4.188833713531494,
+        "next_validation": 3.802678346633911,
+        "p_depends": 0.013467110693454742,
+        "top": "water"
+      },
+      {
+        "step": 12,
+        "objective": 0.09602698683738708,
+        "next_train": 5.115983963012695,
+        "next_validation": 4.3400468826293945,
+        "p_depends": 0.01210958044975996,
+        "top": "water"
+      },
+      {
+        "step": 16,
+        "objective": 0.04299992322921753,
+        "next_train": 5.846734523773193,
+        "next_validation": 4.8535871505737305,
+        "p_depends": 0.006497358903288841,
+        "top": "water"
+      },
+      {
+        "step": 20,
+        "objective": 0.02117912471294403,
+        "next_train": 6.49561071395874,
+        "next_validation": 5.325846195220947,
+        "p_depends": 0.002875403268262744,
+        "top": "water"
+      },
+      {
+        "step": 24,
+        "objective": 0.011981622315943241,
+        "next_train": 7.062832832336426,
+        "next_validation": 5.680866718292236,
+        "p_depends": 0.0014578292611986399,
+        "top": "water"
+      },
+      {
+        "step": 28,
+        "objective": 0.0075490400195121765,
+        "next_train": 7.512959957122803,
+        "next_validation": 5.93881893157959,
+        "p_depends": 0.0010836549336090684,
+        "top": "water"
+      },
+      {
+        "step": 32,
+        "objective": 0.005236530676484108,
+        "next_train": 7.838645935058594,
+        "next_validation": 6.135553359985352,
+        "p_depends": 0.0008655996643938124,
+        "top": "water"
+      },
+      {
+        "step": 36,
+        "objective": 0.003929205238819122,
+        "next_train": 8.091001510620117,
+        "next_validation": 6.29268217086792,
+        "p_depends": 0.0006312004406936467,
+        "top": "water"
+      },
+      {
+        "step": 40,
+        "objective": 0.0031536347232759,
+        "next_train": 8.299674034118652,
+        "next_validation": 6.420891761779785,
+        "p_depends": 0.00046742786071263254,
+        "top": "water"
+      },
+      {
+        "step": 48,
+        "objective": 0.00229993206448853,
+        "next_train": 8.644489288330078,
+        "next_validation": 6.6128435134887695,
+        "p_depends": 0.00032813739380799234,
+        "top": "water"
+      },
+      {
+        "step": 56,
+        "objective": 0.0018726552370935678,
+        "next_train": 8.88221263885498,
+        "next_validation": 6.743067741394043,
+        "p_depends": 0.0002809590077959001,
+        "top": "water"
+      },
+      {
+        "step": 64,
+        "objective": 0.0016207058215513825,
+        "next_train": 9.026091575622559,
+        "next_validation": 6.83059549331665,
+        "p_depends": 0.00024424761068075895,
+        "top": "water"
+      }
+    ]
+  }
+}

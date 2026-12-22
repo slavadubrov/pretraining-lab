@@ -1,0 +1,253 @@
+{
+  "arxiv_abstracts_filtered": {
+    "full_text_license_raw": {
+      "Creative Commons - Attribution Non-Commercial No Derivatives": 2,
+      "None": 1291,
+      "arXiv.org - Non-exclusive license to distribute - http://arxiv.org/licenses/nonexclusive-distrib/1.0/": 77
+    },
+    "license": {
+      "Creative Commons Zero - Public Domain - https://creativecommons.org/publicdomain/zero/1.0/": 1370
+    },
+    "paper_terms_unknown": 1291,
+    "records": 1370,
+    "utf8_bytes": 1090444
+  },
+  "candidate_pools": {
+    "abstracts": 1370,
+    "books": 6,
+    "code": 1235,
+    "excluded": 19104,
+    "lessons": 879,
+    "math": 1074,
+    "papers": 56
+  },
+  "doab_filtered": {
+    "books": 2,
+    "license": {
+      "Creative Commons - Attribution - https://creativecommons.org/licenses/by/3.0/": 4,
+      "Creative Commons - Attribution - https://creativecommons.org/licenses/by/4.0/": 1
+    },
+    "records": 5,
+    "utf8_bytes": 479152
+  },
+  "inventory_bytes": 224439616665,
+  "inventory_files": 340,
+  "libretexts_filtered": {
+    "book_urls": 6,
+    "license": {
+      "Creative Commons - Attribution - https://creativecommons.org/licenses/by/4.0/": 179,
+      "Creative Commons - Attribution Share-Alike - https://creativecommons.org/licenses/by-sa/3.0/": 60,
+      "Creative Commons - Attribution Share-Alike - https://creativecommons.org/licenses/by-sa/4.0/": 34
+    },
+    "records": 273,
+    "utf8_bytes": 1663461
+  },
+  "local_sha256": {
+    "decisions.json": "5c1771cf552ccccc401242c980b52b310d71fe68d3122f9a19b7a388eefe3e09",
+    "encoding_probes.json": "6740bd9cf787aefa5f6f2004be9be17026d03960825e9f99e8f3d02a11b234f4",
+    "prefixes.json": "7166f74e774e13d49b10dd6f40e7e928d2a9dac1a77563ceba308644b0ac5289",
+    "wiki_index.json": "333268d8f715fceca440445da33669de9827e7f38b2a3190bbc1a1a08fa9883e"
+  },
+  "peS2o_filtered": {
+    "license": {
+      "unknown": 56
+    },
+    "oa_license": {
+      "CCBY": 55,
+      "CCBYSA": 1
+    },
+    "records": 56,
+    "utf8_bytes": 1654086
+  },
+  "pressbooks_filtered": {
+    "book_urls": 58,
+    "license": {
+      "Creative Commons - Attribution - https://creativecommons.org/licenses/by/4.0/": 565,
+      "Creative Commons - Attribution Share-Alike - https://creativecommons.org/licenses/by-sa/4.0/": 18,
+      "Creative Commons Zero - Public Domain - https://creativecommons.org/publicdomain/zero/1.0/": 16,
+      "Public Domain": 7
+    },
+    "records": 606,
+    "utf8_bytes": 1552214
+  },
+  "probe_only": {
+    "arxiv:0704.1114": {
+      "sha256": "fff9e4533c9bcf5d919ba154d5e860e802eb508ee96aff08f9793d385a789cd1",
+      "utf8_bytes": 691
+    },
+    "wiki:1353844062:2184": {
+      "sha256": "c4129aaf7ddaecf824dc7bcb496b89474f547f623ef62374cb446cc821bee371",
+      "utf8_bytes": 562
+    }
+  },
+  "project_gutenberg_filtered": {
+    "languages": {
+      "en": 1
+    },
+    "license": {
+      "Public Domain": 1
+    },
+    "records": 1,
+    "utf8_bytes": 96802
+  },
+  "source_decisions": {
+    "encoding_only": 1,
+    "file_type": 315,
+    "license_list": 31,
+    "site": 19104,
+    "unreviewed": 1369,
+    "verify_edition": 5,
+    "verify_file": 889,
+    "verify_jurisdiction": 1,
+    "verify_oa_license_and_doi": 56,
+    "verify_thread_terms": 1074,
+    "verify_work": 879
+  },
+  "stackexchange_filtered": {
+    "license": {
+      "Creative Commons - Attribution Share-Alike - https://creativecommons.org/licenses/by-sa/2.5/": 1129,
+      "Creative Commons - Attribution Share-Alike - https://creativecommons.org/licenses/by-sa/3.0/": 11553,
+      "Creative Commons - Attribution Share-Alike - https://creativecommons.org/licenses/by-sa/4.0/": 7496
+    },
+    "records": 20178,
+    "sites": {
+      "3dprinting.meta.stackexchange.com": 217,
+      "3dprinting.stackexchange.com": 186,
+      "blender.stackexchange.com": 555,
+      "diy.stackexchange.com": 344,
+      "es.stackoverflow.com": 129,
+      "esperanto.meta.stackexchange.com": 86,
+      "esperanto.stackexchange.com": 179,
+      "islam.stackexchange.com": 389,
+      "math.stackexchange.com": 1074,
+      "meta.stackoverflow.com": 233,
+      "pt.stackoverflow.com": 170,
+      "puzzling.meta.stackexchange.com": 205,
+      "ru.stackoverflow.com": 117,
+      "russian.meta.stackexchange.com": 173,
+      "russian.stackexchange.com": 59,
+      "sitecore.stackexchange.com": 524,
+      "stackoverflow.com": 14978,
+      "superuser.com": 345,
+      "unix.stackexchange.com": 215
+    },
+    "utf8_bytes": 59740561
+  },
+  "stackv2_edu_filtered": {
+    "languages": {
+      "Java": 473,
+      "Markdown": 290,
+      "TypeScript": 472
+    },
+    "license": {
+      "Apache-1.1,BSD-3-Clause": 1,
+      "Apache-2.0": 371,
+      "Apache-2.0,BSD-3-Clause,xpp,MIT": 1,
+      "Apache-2.0,MIT": 4,
+      "BSD-2-Clause": 14,
+      "BSD-2-Clause,Apache-2.0": 2,
+      "BSD-2-Clause,Apache-2.0,BSD-3-Clause": 1,
+      "BSD-2-Clause,BSD-3-Clause": 1,
+      "BSD-2-Clause,BSD-4-Clause": 1,
+      "BSD-3-Clause": 30,
+      "BSD-3-Clause,Apache-2.0": 1,
+      "BSD-3-Clause,BSD-2-Clause": 2,
+      "BSD-3-Clause,MIT": 1,
+      "BSL-1.0": 1,
+      "CC0-1.0": 5,
+      "ICU,MIT": 1,
+      "ISC": 11,
+      "MIT": 754,
+      "MIT,Apache-2.0": 9,
+      "MIT,Apache-2.0,BSD-2-Clause,BSD-3-Clause": 1,
+      "MIT,Apache-2.0,ISC,BSD-2-Clause,CC0-1.0,BSD-3-Clause": 1,
+      "MIT,BSD-2-Clause": 1,
+      "MIT,BSD-3-Clause": 1,
+      "MIT,ICU": 1,
+      "MIT,Ruby": 1,
+      "MIT-0,MIT": 1,
+      "Unlicense": 9,
+      "Zlib": 2,
+      "unknown": 6
+    },
+    "records": 1235,
+    "utf8_bytes": 4432578
+  },
+  "wiki": {
+    "duplicated_by_concatenation": {
+      "pages": 587,
+      "records": 888,
+      "utf8_bytes": 248994
+    },
+    "examples": [
+      {
+        "ids": [
+          "wiki:1353875594:4089",
+          "wiki:1353875780:4101"
+        ],
+        "intersection": 10,
+        "near_keeps_both": false,
+        "prefix_words": 12,
+        "same_partition": true,
+        "union": 12
+      },
+      {
+        "ids": [
+          "wiki:1353811811:151",
+          "wiki:1353813017:214"
+        ],
+        "intersection": 54,
+        "near_keeps_both": true,
+        "prefix_words": 53,
+        "same_partition": true,
+        "union": 119
+      }
+    ],
+    "excluded": {
+      "no_lead": 8
+    },
+    "extracted": {
+      "pages": 2890,
+      "records": 4596,
+      "utf8_bytes": 1619654
+    },
+    "families": 2867,
+    "input_rows": 4604,
+    "splits": {
+      "test": {
+        "pages": 13,
+        "records": 27,
+        "utf8_bytes": 7576
+      },
+      "train": {
+        "pages": 2847,
+        "records": 4521,
+        "utf8_bytes": 1595173
+      },
+      "validation": {
+        "pages": 30,
+        "records": 48,
+        "utf8_bytes": 16905
+      }
+    },
+    "trace": {
+      "exact": "wiki:1353844062:2184",
+      "family": "wiki:1353844062:2184",
+      "near": "wiki:1353844062:2184",
+      "split": "train"
+    },
+    "training_partition_only": {
+      "exact": {
+        "pages": 2831,
+        "records": 2975,
+        "utf8_bytes": 1027918
+      },
+      "near": {
+        "pages": 2826,
+        "records": 2894,
+        "utf8_bytes": 990116
+      }
+    },
+    "unique_pages": 2894
+  }
+}

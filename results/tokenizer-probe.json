@@ -1,0 +1,50 @@
+{
+  "wiki": {
+    "bytes": 562,
+    "sha256": "c4129aaf7ddaecf824dc7bcb496b89474f547f623ef62374cb446cc821bee371",
+    "16384": {
+      "ids": 359,
+      "ids_u32_sha256": "02707c57cc81e815096067458224c01a59d8b1ba4684e3b28d6ae7a48ec55f65"
+    },
+    "32768": {
+      "ids": 359,
+      "ids_u32_sha256": "02707c57cc81e815096067458224c01a59d8b1ba4684e3b28d6ae7a48ec55f65"
+    },
+    "nano": {
+      "ids": 142,
+      "ids_u32_sha256": "7fae5a882e606639a93be2677591c29c989a2ba5eb2251f9428e04036a9f5e19"
+    }
+  },
+  "abstract": {
+    "bytes": 691,
+    "sha256": "fff9e4533c9bcf5d919ba154d5e860e802eb508ee96aff08f9793d385a789cd1",
+    "16384": {
+      "ids": 429,
+      "ids_u32_sha256": "8d667b6b4b1bc0f4ce0d5843d945ca0abbdec8c29a91b3801fba45ad2ad175b8"
+    },
+    "32768": {
+      "ids": 429,
+      "ids_u32_sha256": "8d667b6b4b1bc0f4ce0d5843d945ca0abbdec8c29a91b3801fba45ad2ad175b8"
+    },
+    "nano": {
+      "ids": 164,
+      "ids_u32_sha256": "0f6a68f872e8f50d96bb3b75640f96359ad0e03aacef967c31e1798832840275"
+    }
+  },
+  "temperature": {
+    "bytes": 7,
+    "sha256": "98d9861a1281a7b521a6006ab8fcf169d2ae4c29701cf3de18e1bfac849cdaa2",
+    "16384": {
+      "ids": 4,
+      "ids_u32_sha256": "0de7950fe67ac5828b2ee8bb8e93c4b099ce271f1d178d832bddb9217a1c4c78"
+    },
+    "32768": {
+      "ids": 4,
+      "ids_u32_sha256": "0de7950fe67ac5828b2ee8bb8e93c4b099ce271f1d178d832bddb9217a1c4c78"
+    },
+    "nano": {
+      "ids": 5,
+      "ids_u32_sha256": "e34ae1da5a48dbed2b95bf58d863513bff67d9033302f0305a17628ca0795d00"
+    }
+  }
+}

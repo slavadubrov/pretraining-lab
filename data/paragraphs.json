@@ -1,0 +1,8 @@
+{
+  "train": "The boiling point of water depends on pressure . We measured the pressure and recorded the temperature .",
+  "validation": [
+    "We recorded the pressure and measured the temperature of water .",
+    "The temperature of water depends on the pressure . We measured the boiling point .",
+    "We recorded the boiling point of water and the pressure ."
+  ]
+}
