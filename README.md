@@ -2,6 +2,10 @@
 
 Can a model trained at home complete a scientific sentence better than a word five-gram? The first four experiments check whether the training code, time budget, documents and tokenizer would support a fair comparison. The [CPU training exercise](docs/training.md) takes a small sample of real abstracts through training, a restart and offline generation.
 
+## Run the eight-pool rehearsal
+
+[Prepare the eight pools and choose a vocabulary](docs/mixture.md) or start with your own verified packed data. [Run on a single RTX 4090](docs/rtx-4090.md) under Linux or WSL 2. Apple Silicon uses the same trainer with Metal and a deterministic CPU embedding lookup. Training starts from random weights on the selected device. See [what passed the source checks and why the run uses 32K](docs/rehearsal.md). The private input text, tokenizer files and checkpoints stay outside this repository.
+
 ## Train a model on CPU
 
 Use this revision with [uv](https://docs.astral.sh/uv/) and curl. Review the [sample and its terms](docs/training.md#prepare-a-development-sample) first. Use fresh output directories.
@@ -41,11 +45,11 @@ At tag `corpus`, put `uv run --locked python` before each command in the table. 
 | How to build and audit a pretraining corpus from public data | [`corpus.py`](corpus.py), optional [source pass](docs/corpus.md) | Rows d, e and f stay out. The [nine releases](data/corpus_sources.json) give [888 exact duplicate leads in one Wikipedia file](results/corpus.json) |
 | How to choose a tokenizer for language model pretraining | [`tokenizer.py`](tokenizer.py), optional [two-document check](docs/tokenizer.md) | [16K and 32K fits](results/tokenizer.json) encode `100 °C` in four IDs. [Two real passages](results/tokenizer-probe.json) take 359 and 429 IDs |
 
-The CPU timing command uses a smaller shape. The M5 Max run times synthetic input with a 125,854,464-parameter decoder. All 4090, multi-GPU and H100 rates are assumptions. No timing here establishes the speed of a restartable job reading actual documents.
+The CPU timing command uses a smaller shape. The M5 Max run times synthetic input with a 125,854,464-parameter decoder. All 4090, multi-GPU and H100 rates are assumptions. Use the packed rehearsal to measure a restartable run on your hardware.
 
 The network-free corpus example shows how one copied sentence excludes related works. For the optional source pass, use the commands in [the dataset card](docs/corpus.md). Check terms and attribution before retrieving the samples. Keep downloaded text, per-record metadata and extracted passages outside version control. The audit authorizes no training set.
 
-The vocabulary exercise generates its own 4 MiB fit sample. Rebuilding writes to `generated/tokenizer/`, leaving the saved results untouched. Its smaller vocabulary meets the decision rule on generated text. The choice on representative training documents remains open.
+The vocabulary exercise generates its own 4 MiB fit sample. Rebuilding writes to `generated/tokenizer/`, leaving the saved results untouched. Its smaller vocabulary meets the decision rule on generated text. The [eight-pool preparation](docs/mixture.md) repeats the comparison on training text and selects a vocabulary for that specific corpus.
 
 Read [the comparison protocol](PROTOCOL.md) before substituting new material. It distinguishes predicting a held-out paragraph, contributing enough unique blocks for a controlled training run, and saving keystrokes in a real completion task. The exercises use no final test panel.
 

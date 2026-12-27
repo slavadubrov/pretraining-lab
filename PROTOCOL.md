@@ -1,6 +1,6 @@
 # What would count as better scientific completion?
 
-This is the design for a future controlled run. The [single-source CPU run](docs/training.md), debugging paragraph, generated tokenizer fixtures, source inspections and synthetic hardware timings are separate exercises. None supplies the final evaluation panel or a winning model.
+This is the design for a controlled run. The [eight-pool rehearsal](docs/mixture.md) checks training and recovery on real blocks before a study. The [single-source CPU run](docs/training.md), debugging paragraph, generated tokenizer fixtures, source inspections and synthetic hardware timings are separate exercises. None supplies the final evaluation panel or a winning model.
 
 ## Decide before fitting
 
@@ -41,6 +41,6 @@ Nominate C in advance. Require its lower paired 95% bound on extra savings vs th
 
 ## Rehearse without opening an evaluation set
 
-Run `uv run --locked pytest -q tests/test_study.py`. The rehearsal uses eight updates of synthetic block IDs. It compares ordered per-pool signatures, checks two and four partitions against one, and intentionally repeats a block and restarts the source cursors. A real restore must additionally verify the contents of the training checkpoint and the shard digests.
+Run `uv run --locked pytest -q tests/test_study.py`. This unit test uses eight updates of synthetic block IDs. It compares ordered per-pool signatures, checks two and four partitions against one, and intentionally repeats a block and restarts the source cursors. A real restore must additionally verify the contents of the training checkpoint and the shard digests.
 
 The score exercise uses an independent call for each document. Condition on the start ID, break the sequence at 2,048 targets with one ID of overlap, and keep the last incomplete block. Supply normalized per-position distributions. The exercise with a fair two-token distribution gives four bits over five UTF-8 bytes, or 0.8 BPB. Sum scores and byte counts within each family, then pass a single NumPy generator seeded with 20261222 through the pools in table order. Row zero contains the two observed rates. Subsequent rows are paired family resamples. They cannot substitute for independent training seeds.
