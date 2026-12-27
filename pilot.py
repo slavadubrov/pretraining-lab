@@ -78,6 +78,7 @@ class Layer(nn.Module):
 class Decoder(nn.Module):
     def __init__(self, c: Shape):
         super().__init__()
+        self.shape = c
         self.embed = nn.Embedding(c.vocab, c.width)
         nn.init.normal_(self.embed.weight, std=0.02)
         self.layers = nn.ModuleList(Layer(c) for _ in range(c.layers))
@@ -91,9 +92,13 @@ class Decoder(nn.Module):
         assert sum(p.numel() for p in self.parameters()) == c.parameters
 
     def forward(self, ids: Tensor) -> Tensor:
+        if ids.ndim != 2 or not 1 <= ids.size(1) <= self.shape.length:
+            raise ValueError(f"expected batches with length 1 to {self.shape.length}")
+        length = ids.size(1)
+        cosine, sine = self.cos[:length], self.sin[:length]
         x = self.embed(ids)
         for layer in self.layers:
-            x = layer(x, self.cos, self.sin)
+            x = layer(x, cosine, sine)
         return F.linear(self.norm(x), self.embed.weight)
 
 

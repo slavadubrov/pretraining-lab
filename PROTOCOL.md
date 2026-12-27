@@ -1,6 +1,6 @@
 # What would count as better scientific completion?
 
-This is the design for a future controlled run. The debugging paragraph, generated tokenizer fixtures, source inspections and synthetic hardware timings are separate exercises. None supplies the final evaluation panel or a winning model.
+This is the design for a future controlled run. The [single-source CPU run](docs/training.md), debugging paragraph, generated tokenizer fixtures, source inspections and synthetic hardware timings are separate exercises. None supplies the final evaluation panel or a winning model.
 
 ## Decide before fitting
 
@@ -27,7 +27,7 @@ Each row counts full blocks of 2,048 next-token targets per update. Include the 
 
 Start A and B at identical random weights with seed 42. Run C from A at 75% with the optimizer, schedule, random state, packing and all eight cursors restored. Decay the learning rate after 87.5% in each run. Order blocks globally before dividing across devices. Check the A/C prefix, the first resumed batch, ordered per-source hashes for B/C and uniqueness within each arm. No restarts of a depleted source.
 
-Set a 48-hour limit per seed and budget 120 GiB of working space with bounded streaming. Choose 16,384 updates if all unique counts, disk, peak memory and the measured time for 2.25 runs plus 15% overhead fit. Try 4,096 under the same conditions otherwise. Defer if neither fits. Recheck using real packed batches, including checkpoint and validation overhead once. Never infer feasibility from the synthetic rate alone. Stop for nonfinite updates, memory pressure, growing swap, contaminated data, failed restore checks or mismatched IDs. Report failures.
+First rehearse 512 updates on real packed blocks with checkpoint recovery and validation. Keep this rehearsal separate from the study. Use the slowest sustained interval to estimate the schedule. Set a 48-hour limit per seed and budget 120 GiB of working space with bounded streaming. Choose 16,384 updates if all unique counts, disk, peak memory and the measured time for 2.25 runs fit. Add 15% for overhead only to training-only rates. Try 4,096 under the same conditions otherwise. Defer if neither fits. Recheck using real packed batches, including checkpoint and validation overhead once. Never infer feasibility from the synthetic rate alone. Stop for nonfinite updates, memory pressure, growing swap, contaminated data, failed restore checks or mismatched IDs. Report failures.
 
 ## Compare fixed endpoints
 
@@ -37,7 +37,7 @@ The primary timing comparison uses C vs B. Require a lower 95% bound above 2% fo
 
 For sentence completion, freeze one prefix per unseen abstract at a word boundary, 1,000 papers, plus a separate Wikipedia panel. Hide the next three words. Greedily decode up to three complete words. Compare with a smoothed word five-gram fit to B/C text, using shorter histories for unseen contexts. Before testing, freeze the exact word splitter, smoothing, prompt offsets, generation cap and confidence ranking on validation. Break equal scores by ascending prompt ID. Each system offers suggestions on its highest-ranked 20%. Credit an exact three-word hit with the number of characters completed including intervening spaces minus one accept keystroke. Give zero on a miss or abstention. Report hits, potential net savings per 1,000 prompts, memory and p95 full-suggestion latency on the same laptop.
 
-Nominate C in advance. Require its lower paired 95% bound on extra savings vs the five-gram to exceed zero, its general BPB regression upper bound vs A below 1% and p95 below 150 ms. This estimates potential savings, not human acceptance. For a separate sentence-ranking check, pair the actual continuation with a sentence from a different family in the same topic and length band, using the same options for all systems. Rank by conditional log probability per byte and count ties as half credit. Freeze panels before opening the test once. If results inform a redesign, retire the panel.
+Nominate C in advance. Require its lower paired 95% bound on extra savings vs the five-gram to exceed zero, its general BPB regression upper bound vs A below 1% and p95 below 150 ms. This estimates potential savings. For a live editor, freeze a score threshold on validation instead of ranking future prompts. Report actual coverage, hits, savings and latency separately. Measure acceptance with writers. For a separate sentence-ranking check, pair the actual continuation with a sentence from a different family in the same topic and length band, using the same options for all systems. Rank by conditional log probability per byte and count ties as half credit. Freeze panels before opening the test once. If results inform a redesign, retire the panel.
 
 ## Rehearse without opening an evaluation set
 

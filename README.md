@@ -1,6 +1,18 @@
 # Pretraining a small language model
 
-Can a model trained at home complete a scientific sentence better than a word five-gram? The first four experiments check whether the training code, time budget, documents and tokenizer would support a fair comparison. They stop before training a base model on real data.
+Can a model trained at home complete a scientific sentence better than a word five-gram? The first four experiments check whether the training code, time budget, documents and tokenizer would support a fair comparison. The [CPU training exercise](docs/training.md) takes a small sample of real abstracts through training, a restart and offline generation.
+
+## Train a model on CPU
+
+Use this revision with [uv](https://docs.astral.sh/uv/) and curl. Review the [sample and its terms](docs/training.md#prepare-a-development-sample) first. Use fresh output directories.
+
+```sh
+uv sync --locked
+uv run --locked python prepare.py generated/data
+uv run --locked python train.py generated/data generated/direct
+```
+
+Open `generated/direct/report.json` for the losses and validation score. The model and tokenizer are in `generated/direct/model/`. [Restart the run and generate a continuation offline](docs/training.md#test-a-restart). The example checks the pipeline. Its predictions are still poor.
 
 ## Start with one paragraph
 
@@ -24,10 +36,10 @@ At tag `corpus`, put `uv run --locked python` before each command in the table. 
 
 | Article | Command | Expected result |
 | --- | --- | --- |
-| How does a language model learn from text? | [`prediction.py`](prediction.py) | [Two runs](results/prediction.json) predict “depends” and “water” after 64 updates |
-| How much pretraining fits on one RTX 4090 in 48 hours? | [`pilot.py cpu`](docs/budget.md) or `pilot.py mps --long`, then [`budget.py`](budget.py) | [Small CPU check](results/pilot-cpu.jsonl), [MPS timing](results/pilot-mps.jsonl) of 6,181 targets/s and [30 estimates](results/budget.csv) |
-| How to build a pretraining corpus you can check | [`corpus.py`](corpus.py), optional [source pass](docs/corpus.md) | Rows d, e and f stay out. The [nine releases](data/corpus_sources.json) give [888 exact duplicate leads in one Wikipedia file](results/corpus.json) |
-| How to choose a tokenizer before pretraining a language model | [`tokenizer.py`](tokenizer.py), optional [two-document check](docs/tokenizer.md) | [16K and 32K fits](results/tokenizer.json) encode `100 °C` in four IDs. [Two real passages](results/tokenizer-probe.json) take 359 and 429 IDs |
+| How does a language model learn to predict the next token? | [`prediction.py`](prediction.py) | [Two runs](results/prediction.json) predict “depends” and “water” after 64 updates |
+| How to estimate a 48-hour pretraining run on one GPU | [`pilot.py cpu`](docs/budget.md) or `pilot.py mps --long`, then [`budget.py`](budget.py) | [Small CPU check](results/pilot-cpu.jsonl), [MPS timing](results/pilot-mps.jsonl) of 6,181 targets/s and [30 estimates](results/budget.csv) |
+| How to build and audit a pretraining corpus from public data | [`corpus.py`](corpus.py), optional [source pass](docs/corpus.md) | Rows d, e and f stay out. The [nine releases](data/corpus_sources.json) give [888 exact duplicate leads in one Wikipedia file](results/corpus.json) |
+| How to choose a tokenizer for language model pretraining | [`tokenizer.py`](tokenizer.py), optional [two-document check](docs/tokenizer.md) | [16K and 32K fits](results/tokenizer.json) encode `100 °C` in four IDs. [Two real passages](results/tokenizer-probe.json) take 359 and 429 IDs |
 
 The CPU timing command uses a smaller shape. The M5 Max run times synthetic input with a 125,854,464-parameter decoder. All 4090, multi-GPU and H100 rates are assumptions. No timing here establishes the speed of a restartable job reading actual documents.
 
@@ -47,7 +59,7 @@ uv run --locked ruff check .
 uv run --locked ruff format --check .
 ```
 
-The figure sources live with the articles in the `notes` repository. The plotting code stores the measured coordinates so the site can build without access to this private repository. To regenerate all 17 light and dark pairs, run this command from the matching `notes` checkout with its dependencies installed.
+The figure sources live with the articles in the `notes` repository. The plotting code stores the measured coordinates so the site can build without fetching this repository. To regenerate the light and dark pairs, run this command from the matching `notes` checkout with its dependencies installed.
 
 ```sh
 node scripts/render-diagrams.mjs 2026-12-23-pretraining-introduction \
