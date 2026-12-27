@@ -44,6 +44,8 @@ def estimates(
         raise ValueError(
             "a finite positive aggregate rate and at least one device required"
         )
+    if usd_per_device_hour is not None and not 0 <= usd_per_device_hour < math.inf:
+        raise ValueError("device price must be finite and nonnegative")
     for targets in (SHORT, FULL):
         for study, factor in SCHEDULES.items():
             total = int(targets * factor)

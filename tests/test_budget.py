@@ -39,6 +39,10 @@ def test_budget():
     assert abc["usd"] == 27.4744
     four = list(estimates("four", 125_000, 4))[-1]
     assert four["device_h"] == 49.3921 and four["usd"] is None
+    assert next(estimates("free", 1, 1, 0))["usd"] == 0
+    for price in (-1, float("inf"), float("nan")):
+        with pytest.raises(ValueError, match="price"):
+            list(estimates("invalid", 1, 1, price))
     with pytest.raises(ValueError):
         list(estimates("unmeasured", 0, 1))
 
