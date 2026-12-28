@@ -1,0 +1,148 @@
+{
+  "device": "Apple M5 Max 64 GiB",
+  "run": {
+    "manifest": "037ce7cb4760c46e6828abe444eee9b5e6bc57a56986337bd35ca129c07c115e",
+    "shape": {
+      "layers": 16,
+      "width": 768,
+      "query": 12,
+      "kv": 4,
+      "hidden": 2048,
+      "vocab": 32768,
+      "length": 2048,
+      "batch": 64
+    },
+    "device": "mps",
+    "torch": "2.15.0",
+    "micro": 1,
+    "seed": 42,
+    "steps": 512,
+    "precision": "bf16-mixed"
+  },
+  "arm_order": [
+    "A",
+    "B",
+    "C"
+  ],
+  "unique_rows": 34816,
+  "unique_targets": 71303168,
+  "scheduled_updates": 1152,
+  "scheduled_targets": 150994944,
+  "extra_replay_updates": 1,
+  "wall_seconds": 21359.0,
+  "scheduled_training_seconds": 21224.88,
+  "training_targets_per_second": 7114.05,
+  "effective_targets_per_second": 7069.38,
+  "training_targets_per_second_by_384_updates": [
+    7003.34,
+    7174.6,
+    7166.87
+  ],
+  "max_sampled_driver_bytes": 12971720704,
+  "validation_bytes": {
+    "wiki": 59131,
+    "books": 663662,
+    "qa": 3626,
+    "lessons": 12949,
+    "code": 9308,
+    "math": 11789,
+    "papers": 135533,
+    "abstracts": 3848
+  },
+  "initial_bpb": {
+    "wiki": 3.51709,
+    "books": 3.03179,
+    "qa": 3.57325,
+    "lessons": 3.50509,
+    "code": 3.65442,
+    "math": 4.12839,
+    "papers": 3.15854,
+    "abstracts": 3.54519
+  },
+  "arms": {
+    "A": {
+      "scheduled_updates": 512,
+      "new_updates": 512,
+      "training_seconds": 9519.69,
+      "targets_per_second": 7049,
+      "bpb": {
+        "wiki": 1.79127,
+        "books": 1.52669,
+        "qa": 1.68406,
+        "lessons": 1.70825,
+        "code": 1.4289,
+        "math": 1.78811,
+        "papers": 1.56299,
+        "abstracts": 1.70409
+      },
+      "model_sha256": "ac58efac7cf411ee873649b022046af52a433de70fbb08538fb7ddc652b3758a",
+      "optimizer_sha256": "41dec0864a9c19d2bcf9847bc405a1cedf04088da275fa840a2bc4962b8db8f5",
+      "ordered_pool_sha256": {
+        "wiki": "8a1a04585c139950a17231f2dcf6271dd579ab33bfb12eac662c45133a27c6c0",
+        "books": "a5b89bbad30211b079b3dea354df63d2dd25ed9c1e96bc05e583b91832864744",
+        "qa": "6309593b21fa01e7c81d717e09937b14544178fdf5bbacdb3b92cf97dce7bce1",
+        "lessons": "1636f2ab7dabcdcbc7366f7ee9f3963b504719248634529b00ae8d180200e8fe",
+        "code": "193f62477015fe62502ca11b3f7354cd669001181cdfd634b76d4f2ec72c9818",
+        "math": "1b25c4d0fec031ee78ef12f1ec2708dea729e777a71b01cf5f0b22de3cbeea94",
+        "papers": "5689d5f78eca52d9f53d3ecb131c5bc9485f9e71b04ea3b5ee73e534ce545f42",
+        "abstracts": "460710ead2669b078f2b6cd48c6fe4bb16324b7766bfbbfd4471eda6a03d012d"
+      }
+    },
+    "B": {
+      "scheduled_updates": 512,
+      "new_updates": 512,
+      "training_seconds": 9369.55,
+      "targets_per_second": 7162,
+      "bpb": {
+        "wiki": 1.79531,
+        "books": 1.5254,
+        "qa": 1.68779,
+        "lessons": 1.70244,
+        "code": 1.42325,
+        "math": 1.74213,
+        "papers": 1.54632,
+        "abstracts": 1.65898
+      },
+      "model_sha256": "84a1210154691d113ec672b7e60f88dbba31e7399197f92d302238a83e2290c8",
+      "optimizer_sha256": "d13e14473c0e04ba7841df5b50f3522c9316b777b896a2a32ebdccfa6526aff4",
+      "ordered_pool_sha256": {
+        "wiki": "3b6fedf4b3289ee3f948f34ab14f7b59b3d8f8504e3614b62e2350aac38f7f09",
+        "books": "7ba09d6c76aa1a7bed42c7e307ac89f4cf5b1d4d4a05cca8b1f185deeeefbe09",
+        "qa": "b758b8eb48096890359b4fc392cf563252de92084f9f6501e646f6ce59d73cf4",
+        "lessons": "1636f2ab7dabcdcbc7366f7ee9f3963b504719248634529b00ae8d180200e8fe",
+        "code": "193f62477015fe62502ca11b3f7354cd669001181cdfd634b76d4f2ec72c9818",
+        "math": "ba233688362aefa4a0b26b73576b82ee3df843cd1e74d7f9743e57c240c1c0ee",
+        "papers": "32258be36be2f1ef231a143aa8f6b4f875cf5ff4b033d07fd243d05c0045327f",
+        "abstracts": "484a8b231383f2c804f80c2c4006c0fe9d523b0b7c904363ad3a19d876364151"
+      }
+    },
+    "C": {
+      "scheduled_updates": 512,
+      "new_updates": 128,
+      "training_seconds": 2335.64,
+      "targets_per_second": 7183,
+      "bpb": {
+        "wiki": 1.81959,
+        "books": 1.53609,
+        "qa": 1.70295,
+        "lessons": 1.70528,
+        "code": 1.42839,
+        "math": 1.71829,
+        "papers": 1.53397,
+        "abstracts": 1.62845
+      },
+      "model_sha256": "a197ea2965df2f9b0d9e51d4264e83334f8d837e1a01820ab91365ac6caf3cca",
+      "optimizer_sha256": "2f7f1c295707974f9769db839cff2a7c17af2df92034d9521c06faf744bde76e",
+      "ordered_pool_sha256": {
+        "wiki": "3b6fedf4b3289ee3f948f34ab14f7b59b3d8f8504e3614b62e2350aac38f7f09",
+        "books": "7ba09d6c76aa1a7bed42c7e307ac89f4cf5b1d4d4a05cca8b1f185deeeefbe09",
+        "qa": "b758b8eb48096890359b4fc392cf563252de92084f9f6501e646f6ce59d73cf4",
+        "lessons": "1636f2ab7dabcdcbc7366f7ee9f3963b504719248634529b00ae8d180200e8fe",
+        "code": "193f62477015fe62502ca11b3f7354cd669001181cdfd634b76d4f2ec72c9818",
+        "math": "ba233688362aefa4a0b26b73576b82ee3df843cd1e74d7f9743e57c240c1c0ee",
+        "papers": "32258be36be2f1ef231a143aa8f6b4f875cf5ff4b033d07fd243d05c0045327f",
+        "abstracts": "484a8b231383f2c804f80c2c4006c0fe9d523b0b7c904363ad3a19d876364151"
+      }
+    }
+  }
+}
