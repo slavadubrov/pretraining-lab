@@ -41,6 +41,14 @@ The fit draws exactly 64 MiB from training in the byte proportions of B. It trai
 
 The packer shuffles documents once with seed 42. Each stream starts with ID 2 and adds ID 2 after each document. A row is 2,049 little-endian uint16 IDs, with a stride of 2,048. Attention can cross a document separator. The packer skips repeated target blocks, drops incomplete tails and stops on a shortage. The 34,816 distinct rows provide 71,303,168 targets. B and C read identical blocks within each pool. Reusing the first 384 updates of A for C gives 1,152 scheduled physical updates, or 150,994,944 targets. The replay check repeats one additional update for verification.
 
+## Check supply before scaling
+
+Count the maximum demand across arms separately for each source. At 4,096 updates the union requires 278,528 blocks. Each book source must supply 32,768 and each lesson source must supply 4,096. For general Q&A, sum each site's available blocks up to the site cap. Check the B/C prefix of 53,248 blocks with a cap of 10,649 per site, then the A endpoint of 57,344 with a cap of 11,468. Preserve the same ordered prefix when extending to A.
+
+An intermediate WSL2 inventory using the rehearsal tokenizer and four paper shards counted 288,066 distinct blocks after screening. The source quotas still required 64,594 additional blocks. For example, 40,739 Gutenberg blocks could supply only the Gutenberg half of the book mix. The 6,755 DOAB blocks left a gap of 26,013. Count each component's positive shortfall before summing across the pools. Repeat the inventory after resolving family links, freezing the splits and selecting the study tokenizer. These planning counts do not authorize a training release.
+
+Keep archived preparation workspaces private. They can contain older copies of the lab tests. Default pytest discovery starts in `tests/` so that a local archive under `generated/` cannot shadow the active test modules.
+
 ## Train on the Mac
 
 Run on Apple Silicon with enough memory. On the tested machine a single sequence per microbatch allowed 64 accumulation passes per update. Keep Metal fallback disabled. The trainer runs the embedding lookup on CPU to allow deterministic backward on Metal. It keeps the tied output projection and the rest of the model on the GPU.
