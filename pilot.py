@@ -50,6 +50,7 @@ class Layer(nn.Module):
         w = c.width
         self.dim = w // c.query
         self.groups = c.query // c.kv
+        self.native_gqa = False
         self.sizes = (w, c.kv * self.dim, c.kv * self.dim)
         self.pre = nn.RMSNorm(w, eps=1e-5)
         self.qkv = nn.Linear(w, sum(self.sizes), bias=False)
@@ -64,11 +65,13 @@ class Layer(nn.Module):
             z.view(b, t, -1, self.dim).transpose(1, 2)
             for z in self.qkv(self.pre(x)).split(self.sizes, dim=-1)
         )
+        q = rotate(q, cosine, sine)
+        k = rotate(k, cosine, sine)
+        if not self.native_gqa:
+            k = k.repeat_interleave(self.groups, dim=1)
+            v = v.repeat_interleave(self.groups, dim=1)
         attn = F.scaled_dot_product_attention(
-            rotate(q, cosine, sine),
-            rotate(k, cosine, sine).repeat_interleave(self.groups, dim=1),
-            v.repeat_interleave(self.groups, dim=1),
-            is_causal=True,
+            q, k, v, is_causal=True, enable_gqa=self.native_gqa
         )
         x = x + self.out(attn.transpose(1, 2).reshape(b, t, w))
         gate, value = self.up(self.post(x)).chunk(2, -1)

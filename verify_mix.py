@@ -78,4 +78,13 @@ if __name__ == "__main__":
     torch.set_num_threads(1)
     torch.use_deterministic_algorithms(True)
     shape = Shape(vocab=config["shape"]["vocab"])
-    verify(Runner(args.data, args.out, config["device"], config["micro"], shape))
+    verify(
+        Runner(
+            args.data,
+            args.out,
+            config["device"],
+            config["micro"],
+            shape,
+            native_gqa=config.get("native_gqa", False),
+        )
+    )

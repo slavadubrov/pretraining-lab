@@ -257,3 +257,22 @@ def test_cuda_timing_is_separate_from_update_rows(capsys, monkeypatch):
     runner.device = "mps"
     runner.timing("validation", 9.0)
     assert capsys.readouterr().out == ""
+
+
+def test_native_gqa_forward_and_backward():
+    from pilot import Decoder
+
+    torch.manual_seed(42)
+    model = Decoder(TINY)
+    ids = torch.randint(TINY.vocab, (2, 32))
+
+    def compute(native):
+        model.zero_grad(set_to_none=True)
+        for layer in model.layers:
+            layer.native_gqa = native
+        logits = model(ids)
+        logits.square().mean().backward()
+        return [logits.detach(), *(p.grad for p in model.parameters())]
+
+    for ref, actual in zip(compute(False), compute(True), strict=True):
+        torch.testing.assert_close(actual, ref, rtol=1e-4, atol=1e-6)

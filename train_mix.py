@@ -87,7 +87,16 @@ def digest(values) -> str:
 
 
 class Runner:
-    def __init__(self, root: Path, out: Path, device: str, micro: int, shape: Shape):
+    def __init__(
+        self,
+        root: Path,
+        out: Path,
+        device: str,
+        micro: int,
+        shape: Shape,
+        *,
+        native_gqa: bool = False,
+    ):
         self.out = out
         self.device = device
         self.shape = shape
@@ -130,6 +139,10 @@ class Runner:
             "steps": self.steps,
             "precision": "fp32" if device == "cpu" else "bf16-mixed",
         }
+        if native_gqa:
+            if device != "cuda":
+                raise ValueError("native GQA is only verified for CUDA")
+            self.config["native_gqa"] = True
         self.guard()
 
     def guard(self):
@@ -140,6 +153,8 @@ class Runner:
     def setup(self):
         torch.manual_seed(42)
         self.model = Decoder(self.shape).to(self.device)
+        for layer in self.model.layers:
+            layer.native_gqa = self.config.get("native_gqa", False)
         if self.device == "mps":
             self.model.embed = CPUEmbedding.from_pretrained(
                 self.model.embed.weight, freeze=False
@@ -382,6 +397,11 @@ def main():
     parser.add_argument("out", type=Path)
     parser.add_argument("--device", choices=["cuda", "mps"], required=True)
     parser.add_argument("--micro", type=int, default=1)
+    parser.add_argument(
+        "--native-gqa",
+        action="store_true",
+        help="use CUDA SDPA grouped-query attention",
+    )
     parser.add_argument("--resume", action="store_true")
     parser.add_argument(
         "--until", type=int, help="stop after this many A updates for a pilot"
@@ -407,7 +427,9 @@ def main():
     ):
         raise ValueError("unsupported experiment")
     shape = replace(Shape(), vocab=meta["bpe"]["vocab"], length=BLOCK)
-    runner = Runner(args.data, args.out, args.device, args.micro, shape)
+    runner = Runner(
+        args.data, args.out, args.device, args.micro, shape, native_gqa=args.native_gqa
+    )
     if args.export:
         from export import export_model
 
