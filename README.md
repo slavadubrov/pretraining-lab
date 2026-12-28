@@ -1,5 +1,14 @@
 # Pretraining a small language model
 
+![Check a language model experiment before training. Corpus, preparation, baseline.](docs/workflow.svg)
+
+With [uv](https://docs.astral.sh/uv/) and Make, run these commands from the repository root. Python 3.14 is the default.
+
+```sh
+make setup
+uv run --locked python prediction.py
+```
+
 Can a model trained at home complete a scientific sentence better than a word five-gram? The first four experiments check whether the training code, time budget, documents and tokenizer would support a fair comparison. The [CPU training exercise](docs/training.md) takes a small sample of real abstracts through training, a restart and offline generation.
 
 ## Run the eight-pool rehearsal
