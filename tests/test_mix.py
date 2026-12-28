@@ -19,7 +19,8 @@ from prepare_mix import (
 )
 from study import EARLY, STEADY
 from tokenizer import encode, fit_bpe, load_bpe
-from train_mix import Runner, batch, compare, counts, load_blocks, rate
+from train_mix import Runner, batch, counts, load_blocks, rate
+from verify_mix import verify
 
 
 def test_exclusions_and_byte_boundary():
@@ -141,7 +142,15 @@ def test_train_interrupt_resume_and_branch(tmp_path, monkeypatch):
     r = runner()
     for arm in "ABC":
         r.run(arm, 8)
-    compare(out)
+    verify(r)
+    path = out / "B.json"
+    original = path.read_bytes()
+    report = json.loads(original)
+    report["streams"][2] = "incorrect"
+    path.write_text(json.dumps(report))
+    with pytest.raises(ValueError, match="stream mismatch"):
+        verify(r)
+    path.write_bytes(original)
     state = torch.load(out / "A.pt", weights_only=True)
     assert state["cursors"] == counts("A", 8, 8)
     assert state["history"][1]["replay_ok"]
@@ -232,3 +241,19 @@ def test_reconstructed_batch_hashes(tmp_path):
     history[6]["batch"] = history[5]["batch"]
     with pytest.raises(ValueError, match="update 7"):
         verify_batches(streams, "C", history, 8)
+
+
+def test_cuda_timing_is_separate_from_update_rows(capsys, monkeypatch):
+    monkeypatch.setattr("train_mix.time.monotonic", lambda: 10.5)
+    runner = Runner.__new__(Runner)
+    runner.device = "cuda"
+    runner.timing("restore", 9.0, file="A.pt", position=1)
+    assert json.loads(capsys.readouterr().out) == {
+        "event": "restore",
+        "file": "A.pt",
+        "position": 1,
+        "seconds": 1.5,
+    }
+    runner.device = "mps"
+    runner.timing("validation", 9.0)
+    assert capsys.readouterr().out == ""

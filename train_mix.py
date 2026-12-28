@@ -160,6 +160,7 @@ class Runner:
 
     @torch.no_grad()
     def score(self):
+        start = time.monotonic()
         self.model.eval()
         result = {}
         for name, rows in self.panel.items():
@@ -174,13 +175,24 @@ class Runner:
                 raise ValueError("nonfinite validation")
             result[name] = nats / (math.log(2) * self.sizes[name])
         self.model.train()
+        self.timing("validation", start)
         return result
+
+    def timing(self, event, start, **fields):
+        if self.device == "cuda":
+            print(
+                json.dumps(
+                    {"event": event, "seconds": time.monotonic() - start, **fields}
+                ),
+                flush=True,
+            )
 
     def update(self, arm: str, n: int):
         self.guard()
         start = time.monotonic()
         raw = batch(self.streams, arm, n, self.steps)
         ids = torch.from_numpy(raw.astype(np.int64)).to(self.device)
+        input_seconds = time.monotonic() - start
         lr = rate(n, self.steps)
         for group in self.optimizer.param_groups:
             group["lr"] = lr
@@ -212,6 +224,10 @@ class Runner:
             "norm": norm.item(),
             "seconds": secs,
             "memory_bytes": memory,
+            "input_seconds": input_seconds,
+            "reserved_bytes": torch.cuda.max_memory_reserved()
+            if self.device == "cuda"
+            else None,
         }
 
     def state_hashes(self):
@@ -224,6 +240,7 @@ class Runner:
         )
 
     def save(self, path: Path, arm: str, history: list, scores: dict):
+        start = time.monotonic()
         n = len(history)
         save_checkpoint(
             path,
@@ -242,7 +259,10 @@ class Runner:
             },
         )
 
+        self.timing("save", start, file=path.name, position=n)
+
     def restore(self, path: Path, arm: str):
+        start = time.monotonic()
         state = torch.load(path, map_location="cpu", weights_only=True, mmap=True)
         n = state["step"]
         branch = arm == "C" and state["arm"] == "A" and n == 3 * self.steps // 4
@@ -262,6 +282,7 @@ class Runner:
         if self.state_hashes() != state["hashes"]:
             raise ValueError("checkpoint failed verification")
         verify_batches(self.streams, arm, state["history"], self.steps)
+        self.timing("restore", start, file=path.name, position=n)
         return state["history"], state["scores"]
 
     def run(self, arm: str, until: int):
