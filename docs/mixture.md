@@ -45,7 +45,16 @@ The packer shuffles documents once with seed 42. Each stream starts with ID 2 an
 
 Count the maximum demand across arms separately for each source. At 4,096 updates the union requires 278,528 blocks. Each book source must supply 32,768 and each lesson source must supply 4,096. For general Q&A, sum each site's available blocks up to the site cap. Check the B/C prefix of 53,248 blocks with a cap of 10,649 per site, then the A endpoint of 57,344 with a cap of 11,468. Preserve the same ordered prefix when extending to A.
 
-An intermediate WSL2 inventory using the rehearsal tokenizer and four paper shards counted 288,066 distinct blocks after screening. The source quotas still required 64,594 additional blocks. For example, 40,739 Gutenberg blocks could supply only the Gutenberg half of the book mix. The 6,755 DOAB blocks left a gap of 26,013. Count each component's positive shortfall before summing across the pools. Repeat the inventory after resolving family links, freezing the splits and selecting the study tokenizer. These planning counts do not authorize a training release.
+The WSL2 inventory counted 302,039 distinct complete blocks after screening with the rehearsal tokenizer. Expanding the paper pass from four to ten shards raised the paper count from 13,144 to 27,133, clearing the 24,576 requirement. Four components still fell short at 4,096 updates.
+
+| Component | Available | Required | Missing |
+| --- | ---: | ---: | ---: |
+| DOAB books | 6,739 | 32,768 | 26,029 |
+| Code | 6,991 | 32,768 | 25,777 |
+| Pressbooks lessons | 3,369 | 4,096 | 727 |
+| LibreTexts lessons | 3,451 | 4,096 | 645 |
+
+Sum the positive shortfalls separately. For example, the 40,739 Gutenberg blocks can supply only the Gutenberg half of the book mix. The gaps total 53,178 blocks at 4,096 updates and 812,073 at 16,384. The protocol defers training in both cases. These counts are provisional. Repeat the inventory after resolving family links, freezing the splits and selecting the study tokenizer.
 
 Keep archived preparation workspaces private. They can contain older copies of the lab tests. Default pytest discovery starts in `tests/` so that a local archive under `generated/` cannot shadow the active test modules.
 
