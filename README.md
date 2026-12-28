@@ -15,6 +15,8 @@ Can a model trained at home complete a scientific sentence better than a word fi
 
 [Prepare the eight pools and choose a vocabulary](docs/mixture.md) or start with your own verified packed data. [Run on a single RTX 4090](docs/rtx-4090.md) under Linux or WSL 2. Apple Silicon uses the same trainer with Metal and a deterministic CPU embedding lookup. Training starts from random weights on the selected device. See [what passed the source checks and why the run uses 32K](docs/rehearsal.md). The private input text, tokenizer files and checkpoints stay outside this repository.
 
+See the [measured RTX 4090 and M5 Max comparison](docs/rtx-rehearsal.md) for pilot timings, checkpoint verification, validation curves and remaining data requirements.
+
 ## Train a model on CPU
 
 Use this revision with [uv](https://docs.astral.sh/uv/) and curl. Review the [sample and its terms](docs/training.md#prepare-a-development-sample) first. Use fresh output directories.
@@ -54,7 +56,7 @@ At tag `corpus`, put `uv run --locked python` before each command in the table. 
 | How to build and audit a pretraining corpus from public data | [`corpus.py`](corpus.py), optional [source pass](docs/corpus.md) | Rows d, e and f stay out. The [nine releases](data/corpus_sources.json) give [888 exact duplicate leads in one Wikipedia file](results/corpus.json) |
 | How to choose a tokenizer for language model pretraining | [`tokenizer.py`](tokenizer.py), optional [two-document check](docs/tokenizer.md) | [16K and 32K fits](results/tokenizer.json) encode `100 °C` in four IDs. [Two real passages](results/tokenizer-probe.json) take 359 and 429 IDs |
 
-The CPU timing command uses a smaller shape. The M5 Max run times synthetic input with a 125,854,464-parameter decoder. All 4090, multi-GPU and H100 rates are assumptions. Use the packed rehearsal to measure a restartable run on your hardware.
+The CPU timing command uses a smaller shape. The M5 Max run times synthetic input with a 125,854,464-parameter decoder. The original budget sheet uses assumed 4090, multi-GPU and H100 rates. Use the packed rehearsal to measure a restartable run on your hardware.
 
 The network-free corpus example shows how one copied sentence excludes related works. For the optional source pass, use the commands in [the dataset card](docs/corpus.md). Check terms and attribution before retrieving the samples. Keep downloaded text, per-record metadata and extracted passages outside version control. The audit authorizes no training set.
 
