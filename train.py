@@ -153,4 +153,6 @@ if __name__ == "__main__":
     )
     parser.add_argument("--resume", type=Path, help="trusted local checkpoint.pt")
     args = parser.parse_args()
+    if args.output.exists():
+        parser.error("output must be a new directory")
     run(args.data, args.output, args.steps, args.resume)

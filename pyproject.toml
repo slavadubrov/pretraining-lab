@@ -24,6 +24,19 @@ environments = [
 [tool.ruff.lint]
 extend-select = ["I"]
 
+[tool.pyrefly]
+preset = "basic"
+python-version = "3.12"
+
+[tool.skylos]
+exclude = [".env", ".env.*", ".skylos", "generated"]
+# Pyrefly checks the types here, and there is no pre-commit file.
+ignore = ["SKY-R101", "SKY-R104"]
+
+[tool.skylos.gate]
+max_high = 0
+max_quality = 100000 # complexity and style findings are advice
+
 [tool.pytest.ini_options]
 pythonpath = ["."]
 testpaths = ["tests"]
