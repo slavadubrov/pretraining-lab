@@ -2,6 +2,7 @@
 name = "pretraining-lab"
 version = "0.1.0"
 description = "Small, reproducible language model pretraining experiments"
+license = "MIT"
 requires-python = ">=3.12"
 dependencies = [
     "torch>=2.10",

@@ -142,3 +142,5 @@ The text is not enough, because no row may appear twice in a schedule. Four sour
 
 `make check` runs Ruff, Pyrefly, Skylos and the tests, without a GPU. `shasum -a 256 -c SHA256SUMS` checks that the
 saved inputs and results are unchanged. The project supports Python 3.12 and later; 3.14 is the default.
+
+License: [MIT](LICENSE) for the code and the results in this repository. Texts that you download keep their own licenses.
