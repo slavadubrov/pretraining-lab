@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="626" viewBox="0 0 840 626" role="img" preserveAspectRatio="xMidYMid meet" data-visual-system="byte-diagram-v2" data-theme="light" aria-labelledby="same-text-at-another-time-title same-text-at-another-time-desc" shape-rendering="geometricPrecision" text-rendering="geometricPrecision">
+<title id="same-text-at-another-time-title">B and C read the same text. C reads half of its science at the end.</title><desc id="same-text-at-another-time-desc">Three training schedules with 512 updates of 64 rows. A reads 8 rows of science in each update. C copies the first 384 updates of A and then reads 24 rows of science in each update. B reads 12 rows all the time. B and C read the same 6,144 rows of science. In a rehearsal on an RTX 4090 the scores on three abstracts were 1.707 for A, 1.627 for C and 1.667 bits per byte for B, which is too little data to name a winner.</desc>
+<style data-visual-system="byte-diagram-v2">* { animation: none !important; }</style>
+<defs><marker id="same-text-at-another-time-arrow-flow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0 0 10 5 0 10Z" fill="#17211B"/></marker><marker id="same-text-at-another-time-arrow-fail" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0 0 10 5 0 10Z" fill="#F2148E"/></marker></defs>
+<rect width="840" height="626" rx="14" fill="#F7F7F4"/>
+<text x="32" y="48" font-family="Space Grotesk, IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="20" font-weight="700" fill="#17211B">B and C read the same text. C reads half of its science at the end.</text><text x="32" y="72" font-family="IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="400" fill="#59645E">Three ways to train the same model from the same start, 512 updates with 64 rows of text each</text>
+<text x="596" y="106" font-family="IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="400" fill="#59645E" text-anchor="end">science</text>
+<text x="596" y="122" font-family="IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="400" fill="#59645E" text-anchor="end">rows</text>
+<text x="808" y="106" font-family="IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="400" fill="#59645E" text-anchor="end">bits per byte, lower is better</text>
+<text x="690" y="122" font-family="IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="400" fill="#59645E" text-anchor="end">abstracts</text>
+<text x="808" y="122" font-family="IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="400" fill="#59645E" text-anchor="end">general text</text>
+<text x="32" y="168" font-family="Space Grotesk, IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="26" font-weight="600" fill="#17211B">A</text>
+<text x="62" y="162" font-family="IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="400" fill="#59645E">little science,</text><text x="62" y="180" font-family="IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="400" fill="#59645E">all the time</text>
+<rect x="192" y="136" width="337.92" height="60" rx="0" fill="#FFFFFF" stroke="#17211B" stroke-width="1.2"/>
+<rect x="192" y="196" width="337.92" height="10" rx="0" fill="#D8DDD9" stroke="#17211B" stroke-width="1.2"/>
+<rect x="192" y="206" width="337.92" height="10" rx="0" fill="#E4F3EA" stroke="#0B6B45" stroke-width="1.2"/>
+<text x="360.96000000000004" y="233" font-family="IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="400" fill="#59645E" text-anchor="middle">science: 8 of 64</text>
+<text x="360.96000000000004" y="171" font-family="IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="400" fill="#17211B" text-anchor="middle">general text</text>
+<text x="596" y="181" font-family="IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="600" fill="#17211B" text-anchor="end">4,096</text>
+<text x="690" y="181" font-family="IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="400" fill="#17211B" text-anchor="end">1.707</text>
+<text x="808" y="181" font-family="IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="400" fill="#17211B" text-anchor="end">1.679</text>
+<text x="32" y="302" font-family="Space Grotesk, IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="26" font-weight="600" fill="#17211B">C</text>
+<text x="62" y="296" font-family="IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="400" fill="#59645E">half of its science</text><text x="62" y="314" font-family="IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="400" fill="#59645E">in the last quarter</text>
+<rect x="192" y="270" width="253.44" height="60" rx="0" fill="#FFFFFF" stroke="#59645E" stroke-width="1.2" stroke-dasharray="5 4"/>
+<rect x="192" y="330" width="253.44" height="10" rx="0" fill="#D8DDD9" stroke="#59645E" stroke-width="1.2" stroke-dasharray="5 4"/>
+<rect x="192" y="340" width="253.44" height="10" rx="0" fill="#E4F3EA" stroke="#0B6B45" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="318.72" y="367" font-family="IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="400" fill="#59645E" text-anchor="middle">science: 8 of 64</text>
+<text x="318.72" y="304.5" font-family="IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="400" fill="#59645E" text-anchor="middle">the first 384 updates of A</text>
+<rect x="445.44" y="270" width="84.48" height="40" rx="0" fill="#FFFFFF" stroke="#17211B" stroke-width="1.2"/>
+<rect x="445.44" y="310" width="84.48" height="10" rx="0" fill="#D8DDD9" stroke="#17211B" stroke-width="1.2"/>
+<rect x="445.44" y="320" width="84.48" height="30" rx="0" fill="#FDECF5" stroke="#F2148E" stroke-width="2"/>
+<text x="487.68" y="367" font-family="IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="600" fill="#C50E72" text-anchor="middle">science: 24 of 64</text>
+<text x="596" y="315" font-family="IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="600" fill="#17211B" text-anchor="end">6,144</text>
+<text x="690" y="315" font-family="IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="400" fill="#17211B" text-anchor="end">1.627</text>
+<text x="808" y="315" font-family="IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="400" fill="#17211B" text-anchor="end">1.688</text>
+<text x="32" y="436" font-family="Space Grotesk, IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="26" font-weight="600" fill="#17211B">B</text>
+<text x="62" y="430" font-family="IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="400" fill="#59645E">the same mix,</text><text x="62" y="448" font-family="IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="400" fill="#59645E">all the time</text>
+<rect x="192" y="404" width="337.92" height="55" rx="0" fill="#FFFFFF" stroke="#17211B" stroke-width="1.2"/>
+<rect x="192" y="459" width="337.92" height="10" rx="0" fill="#D8DDD9" stroke="#17211B" stroke-width="1.2"/>
+<rect x="192" y="469" width="337.92" height="15" rx="0" fill="#E4F3EA" stroke="#0B6B45" stroke-width="1.2"/>
+<text x="360.96000000000004" y="501" font-family="IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="400" fill="#59645E" text-anchor="middle">science: 12 of 64</text>
+<text x="360.96000000000004" y="436.5" font-family="IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="400" fill="#17211B" text-anchor="middle">general text</text>
+<text x="596" y="449" font-family="IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="600" fill="#17211B" text-anchor="end">6,144</text>
+<text x="690" y="449" font-family="IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="400" fill="#17211B" text-anchor="end">1.667</text>
+<text x="808" y="449" font-family="IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="400" fill="#17211B" text-anchor="end">1.679</text>
+<path d="M445.44 217V267" fill="none" stroke="#17211B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#same-text-at-another-time-arrow-flow)"/>
+<text x="455.44" y="252" font-family="IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="400" fill="#17211B">checkpoint</text>
+<path d="M602 310h8V444h-8" fill="none" stroke="#59645E" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="618" y="373" font-family="IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="400" fill="#17211B">the same</text><text x="618" y="390" font-family="IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="400" fill="#17211B">rows</text>
+<text x="192" y="524" font-family="IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="400" fill="#59645E">update 0</text>
+<text x="445.44" y="524" font-family="IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="400" fill="#59645E" text-anchor="middle">384</text>
+<text x="529.9200000000001" y="524" font-family="IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="400" fill="#59645E" text-anchor="end">512</text>
+<rect x="32" y="547" width="20" height="14" rx="0" fill="#FFFFFF" stroke="#17211B" stroke-width="1.2"/>
+<text x="60" y="558" font-family="IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="400" fill="#17211B">Wikipedia, books, Q&amp;A, lessons</text>
+<rect x="276" y="547" width="20" height="14" rx="0" fill="#D8DDD9" stroke="#17211B" stroke-width="1.2"/>
+<text x="304" y="558" font-family="IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="400" fill="#17211B">code</text>
+<rect x="350" y="547" width="20" height="14" rx="0" fill="#E4F3EA" stroke="#0B6B45" stroke-width="1.2"/>
+<text x="378" y="558" font-family="IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="400" fill="#17211B">science: mathematics and physics Q&amp;A, papers, abstracts</text>
+<path d="M32 578h776" fill="none" stroke="#D8DDD9" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="32" y="602" font-family="IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="400" fill="#59645E">Scores from one rehearsal on an RTX 4090, December 2026. Only 3 abstracts were scored: too few to name a winner.</text>
+</svg>

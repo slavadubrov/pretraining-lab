@@ -1,0 +1,759 @@
+{
+  "device": "NVIDIA GeForce RTX 4090 under WSL2",
+  "run": {
+    "manifest": "037ce7cb4760c46e6828abe444eee9b5e6bc57a56986337bd35ca129c07c115e",
+    "shape": {
+      "layers": 16,
+      "width": 768,
+      "query": 12,
+      "kv": 4,
+      "hidden": 2048,
+      "vocab": 32768,
+      "length": 2048,
+      "batch": 64
+    },
+    "device": "cuda",
+    "torch": "2.15.0+cu132",
+    "micro": 4,
+    "seed": 42,
+    "steps": 512,
+    "precision": "bf16-mixed",
+    "native_gqa": true
+  },
+  "training_commit": "903c4c6",
+  "unique_rows": 34816,
+  "unique_targets": 71303168,
+  "scheduled_updates": 1152,
+  "scheduled_targets": 150994944,
+  "extra_replay_updates": 1,
+  "wall_seconds": 2225.158,
+  "elapsed_including_restart_gap_s": 2227.659,
+  "scheduled_training_seconds": 2084.998,
+  "training_targets_per_second": 72419.71,
+  "effective_targets_per_second": 67858.07,
+  "training_targets_per_second_by_384_updates": [
+    75303.89,
+    72896.53,
+    69311.68
+  ],
+  "peak_allocated_bytes": 9732814336,
+  "peak_reserved_bytes": 10974396416,
+  "mean_input_ms": 0.4141,
+  "max_norm": 3.5847086906433105,
+  "events": {
+    "save": {
+      "count": 40,
+      "total_s": 106.7654,
+      "mean_s": 2.6691,
+      "max_s": 2.9465
+    },
+    "restore": {
+      "count": 3,
+      "total_s": 4.5474,
+      "mean_s": 1.5158,
+      "max_s": 1.6517
+    },
+    "validation": {
+      "count": 7,
+      "total_s": 9.7128,
+      "mean_s": 1.3875,
+      "max_s": 1.6606
+    }
+  },
+  "system": {
+    "gpu": {
+      "mean": 92.5272,
+      "min": 0.0,
+      "max": 99.0
+    },
+    "watts": {
+      "mean": 382.7075,
+      "min": 65.32,
+      "max": 405.66
+    },
+    "temp": {
+      "mean": 66.7937,
+      "min": 45.9,
+      "max": 70.2
+    },
+    "used": {
+      "mean": 13440.5075,
+      "min": 2951.0,
+      "max": 13951.0
+    },
+    "free": {
+      "mean": 10698.4925,
+      "min": 10188.0,
+      "max": 21188.0
+    },
+    "cpu": {
+      "mean": 3.7635,
+      "min": 2.439,
+      "max": 15.4061
+    },
+    "ram": {
+      "mean": 3.5986,
+      "min": 2.6623,
+      "max": 4.1597
+    },
+    "swap": {
+      "mean": 0,
+      "min": 0,
+      "max": 0
+    },
+    "samples": 2132,
+    "max_gap_s": 1.1158,
+    "gpu_kwh": 0.236418
+  },
+  "validation_bytes": {
+    "wiki": 59131,
+    "books": 663662,
+    "qa": 3626,
+    "lessons": 12949,
+    "code": 9308,
+    "math": 11789,
+    "papers": 135533,
+    "abstracts": 3848
+  },
+  "arms": {
+    "A": {
+      "scheduled_updates": 512,
+      "new_updates": 512,
+      "training_seconds": 898.371,
+      "targets_per_second": 74700.57,
+      "validation_bpb": {
+        "0": {
+          "wiki": 3.5171094,
+          "books": 3.0317926,
+          "qa": 3.5732352,
+          "lessons": 3.5050939,
+          "code": 3.6544346,
+          "math": 4.1283998,
+          "papers": 3.1585405,
+          "abstracts": 3.5452932
+        },
+        "384": {
+          "wiki": 1.8853174,
+          "books": 1.6075495,
+          "qa": 1.7863776,
+          "lessons": 1.800415,
+          "code": 1.5577019,
+          "math": 1.8689592,
+          "papers": 1.6469724,
+          "abstracts": 1.806948
+        },
+        "512": {
+          "wiki": 1.7925288,
+          "books": 1.5267779,
+          "qa": 1.6867287,
+          "lessons": 1.7086297,
+          "code": 1.4366231,
+          "math": 1.7859081,
+          "papers": 1.5637064,
+          "abstracts": 1.7073222
+        }
+      },
+      "model_sha256": "8f2b0f0fe61755769b54c3a59da0573357d2b44188de974145fe8b209a8e1205",
+      "optimizer_sha256": "0846570c25d9f955cd93354166e8fbb47428e22e53820833a5116a1ab62c486a",
+      "ordered_pool_sha256": {
+        "wiki": "8a1a04585c139950a17231f2dcf6271dd579ab33bfb12eac662c45133a27c6c0",
+        "books": "a5b89bbad30211b079b3dea354df63d2dd25ed9c1e96bc05e583b91832864744",
+        "qa": "6309593b21fa01e7c81d717e09937b14544178fdf5bbacdb3b92cf97dce7bce1",
+        "lessons": "1636f2ab7dabcdcbc7366f7ee9f3963b504719248634529b00ae8d180200e8fe",
+        "code": "193f62477015fe62502ca11b3f7354cd669001181cdfd634b76d4f2ec72c9818",
+        "math": "1b25c4d0fec031ee78ef12f1ec2708dea729e777a71b01cf5f0b22de3cbeea94",
+        "papers": "5689d5f78eca52d9f53d3ecb131c5bc9485f9e71b04ea3b5ee73e534ce545f42",
+        "abstracts": "460710ead2669b078f2b6cd48c6fe4bb16324b7766bfbbfd4471eda6a03d012d"
+      }
+    },
+    "B": {
+      "scheduled_updates": 512,
+      "new_updates": 512,
+      "training_seconds": 941.829,
+      "targets_per_second": 71253.75,
+      "validation_bpb": {
+        "0": {
+          "wiki": 3.5171094,
+          "books": 3.0317926,
+          "qa": 3.5732352,
+          "lessons": 3.5050939,
+          "code": 3.6544346,
+          "math": 4.1283998,
+          "papers": 3.1585405,
+          "abstracts": 3.5452932
+        },
+        "384": {
+          "wiki": 1.8966848,
+          "books": 1.5965642,
+          "qa": 1.7840696,
+          "lessons": 1.7977686,
+          "code": 1.5491636,
+          "math": 1.8390423,
+          "papers": 1.62744,
+          "abstracts": 1.7567109
+        },
+        "512": {
+          "wiki": 1.7962038,
+          "books": 1.5286338,
+          "qa": 1.6856028,
+          "lessons": 1.7068412,
+          "code": 1.4343363,
+          "math": 1.7454499,
+          "papers": 1.5467376,
+          "abstracts": 1.6669243
+        }
+      },
+      "model_sha256": "721f8d8311023d5e86b0627c4d3b6055b331c63544fdddd0d97f9d4318a71f78",
+      "optimizer_sha256": "81bcd8e328314a2b1d44abca8f8c2ee47ea564a1315b12e59427b8246a1a0478",
+      "ordered_pool_sha256": {
+        "wiki": "3b6fedf4b3289ee3f948f34ab14f7b59b3d8f8504e3614b62e2350aac38f7f09",
+        "books": "7ba09d6c76aa1a7bed42c7e307ac89f4cf5b1d4d4a05cca8b1f185deeeefbe09",
+        "qa": "b758b8eb48096890359b4fc392cf563252de92084f9f6501e646f6ce59d73cf4",
+        "lessons": "1636f2ab7dabcdcbc7366f7ee9f3963b504719248634529b00ae8d180200e8fe",
+        "code": "193f62477015fe62502ca11b3f7354cd669001181cdfd634b76d4f2ec72c9818",
+        "math": "ba233688362aefa4a0b26b73576b82ee3df843cd1e74d7f9743e57c240c1c0ee",
+        "papers": "32258be36be2f1ef231a143aa8f6b4f875cf5ff4b033d07fd243d05c0045327f",
+        "abstracts": "484a8b231383f2c804f80c2c4006c0fe9d523b0b7c904363ad3a19d876364151"
+      }
+    },
+    "C": {
+      "scheduled_updates": 512,
+      "new_updates": 128,
+      "training_seconds": 244.797,
+      "targets_per_second": 68535.2,
+      "validation_bpb": {
+        "0": {
+          "wiki": 3.5171094,
+          "books": 3.0317926,
+          "qa": 3.5732352,
+          "lessons": 3.5050939,
+          "code": 3.6544346,
+          "math": 4.1283998,
+          "papers": 3.1585405,
+          "abstracts": 3.5452932
+        },
+        "384": {
+          "wiki": 1.8853174,
+          "books": 1.6075495,
+          "qa": 1.7863776,
+          "lessons": 1.800415,
+          "code": 1.5577019,
+          "math": 1.8689592,
+          "papers": 1.6469724,
+          "abstracts": 1.806948
+        },
+        "512": {
+          "wiki": 1.8191082,
+          "books": 1.5358982,
+          "qa": 1.6951153,
+          "lessons": 1.7025764,
+          "code": 1.4344847,
+          "math": 1.7200464,
+          "papers": 1.5342238,
+          "abstracts": 1.6266911
+        }
+      },
+      "model_sha256": "a23c456c892e854a659b862ce959116be30f4ca979e0e500549d8c1a96a6b04c",
+      "optimizer_sha256": "8dde83f191e47812c04f511a14ca3dc19345eafe61970fa57d8424e02aadc956",
+      "ordered_pool_sha256": {
+        "wiki": "3b6fedf4b3289ee3f948f34ab14f7b59b3d8f8504e3614b62e2350aac38f7f09",
+        "books": "7ba09d6c76aa1a7bed42c7e307ac89f4cf5b1d4d4a05cca8b1f185deeeefbe09",
+        "qa": "b758b8eb48096890359b4fc392cf563252de92084f9f6501e646f6ce59d73cf4",
+        "lessons": "1636f2ab7dabcdcbc7366f7ee9f3963b504719248634529b00ae8d180200e8fe",
+        "code": "193f62477015fe62502ca11b3f7354cd669001181cdfd634b76d4f2ec72c9818",
+        "math": "ba233688362aefa4a0b26b73576b82ee3df843cd1e74d7f9743e57c240c1c0ee",
+        "papers": "32258be36be2f1ef231a143aa8f6b4f875cf5ff4b033d07fd243d05c0045327f",
+        "abstracts": "484a8b231383f2c804f80c2c4006c0fe9d523b0b7c904363ad3a19d876364151"
+      }
+    }
+  },
+  "mean_loss_by_16_updates": {
+    "A": [
+      8.973438,
+      7.558428,
+      7.372588,
+      7.197791,
+      6.979379,
+      6.730318,
+      6.573448,
+      6.370887,
+      6.216111,
+      6.069375,
+      5.995478,
+      5.878226,
+      5.817976,
+      5.689538,
+      5.642695,
+      5.584263,
+      5.553183,
+      5.529572,
+      5.489145,
+      5.438327,
+      5.367183,
+      5.331973,
+      5.303841,
+      5.223185,
+      5.181311,
+      5.170426,
+      5.097952,
+      5.085529,
+      5.040554,
+      4.974292,
+      4.949485,
+      4.896706
+    ],
+    "B": [
+      8.978371,
+      7.557373,
+      7.370786,
+      7.211825,
+      7.003378,
+      6.759724,
+      6.565597,
+      6.378891,
+      6.181514,
+      6.052565,
+      5.949074,
+      5.867004,
+      5.798429,
+      5.696374,
+      5.585544,
+      5.564734,
+      5.508475,
+      5.467805,
+      5.449677,
+      5.408378,
+      5.357728,
+      5.279483,
+      5.26041,
+      5.24704,
+      5.146067,
+      5.121768,
+      5.111268,
+      5.067678,
+      5.014138,
+      5.00407,
+      4.934288,
+      4.878139
+    ],
+    "C": [
+      8.973438,
+      7.558428,
+      7.372588,
+      7.197791,
+      6.979379,
+      6.730318,
+      6.573448,
+      6.370887,
+      6.216111,
+      6.069375,
+      5.995478,
+      5.878226,
+      5.817976,
+      5.689538,
+      5.642695,
+      5.584263,
+      5.553183,
+      5.529572,
+      5.489145,
+      5.438327,
+      5.367183,
+      5.331973,
+      5.303841,
+      5.223185,
+      5.123891,
+      5.10084,
+      5.038936,
+      4.977235,
+      4.983296,
+      4.934959,
+      4.849443,
+      4.828399
+    ]
+  },
+  "pilots": {
+    "m1": {
+      "steps": 25,
+      "wall_s": 72.929,
+      "training_s": 56.041,
+      "replay_ok": true,
+      "window_rates": [
+        58915.26,
+        58907.42,
+        58979.27
+      ],
+      "mean_update_s": 2.22405,
+      "mean_input_ms": 0.3891,
+      "peak_allocated": 4160132608,
+      "peak_reserved": 4458545152,
+      "validation": [
+        1,
+        1.373,
+        1.373
+      ],
+      "save": [
+        2,
+        5.296,
+        2.648
+      ],
+      "restore": [
+        1,
+        1.3465,
+        1.3465
+      ],
+      "samples": 72,
+      "gpu": [
+        78.486,
+        95.0
+      ],
+      "watts": [
+        291.44,
+        344.95
+      ],
+      "temp": [
+        48.071,
+        55.9
+      ],
+      "used": [
+        7401.389,
+        7729.0
+      ],
+      "cpu": [
+        4.12,
+        5.731
+      ],
+      "ram": [
+        3.448,
+        3.728
+      ],
+      "swap": [
+        0,
+        0
+      ],
+      "min_free_mib": 16410.0
+    },
+    "m2": {
+      "steps": 25,
+      "wall_s": 63.525,
+      "training_s": 47.258,
+      "replay_ok": true,
+      "window_rates": [
+        69814.9,
+        69676.17,
+        69702.82
+      ],
+      "mean_update_s": 1.87967,
+      "mean_input_ms": 0.3746,
+      "peak_allocated": 6017168896,
+      "peak_reserved": 6471811072,
+      "validation": [
+        1,
+        1.3171,
+        1.3171
+      ],
+      "save": [
+        2,
+        5.2641,
+        2.6321
+      ],
+      "restore": [
+        1,
+        1.2716,
+        1.2716
+      ],
+      "samples": 63,
+      "gpu": [
+        77.968,
+        98.0
+      ],
+      "watts": [
+        312.366,
+        380.3
+      ],
+      "temp": [
+        56.548,
+        63.0
+      ],
+      "used": [
+        9173.492,
+        9649.0
+      ],
+      "cpu": [
+        3.919,
+        8.551
+      ],
+      "ram": [
+        3.514,
+        3.799
+      ],
+      "swap": [
+        0,
+        0
+      ],
+      "min_free_mib": 14490.0
+    },
+    "m4": {
+      "steps": 25,
+      "wall_s": 60.33,
+      "training_s": 44.183,
+      "replay_ok": true,
+      "window_rates": [
+        74799.13,
+        74696.4,
+        74663.22
+      ],
+      "mean_update_s": 1.75419,
+      "mean_input_ms": 0.3818,
+      "peak_allocated": 9723377152,
+      "peak_reserved": 10169090048,
+      "validation": [
+        1,
+        1.3841,
+        1.3841
+      ],
+      "save": [
+        2,
+        5.299,
+        2.6495
+      ],
+      "restore": [
+        1,
+        1.1826,
+        1.1826
+      ],
+      "samples": 60,
+      "gpu": [
+        77.767,
+        99.0
+      ],
+      "watts": [
+        321.033,
+        395.92
+      ],
+      "temp": [
+        60.217,
+        66.4
+      ],
+      "used": [
+        12441.917,
+        13184.0
+      ],
+      "cpu": [
+        3.839,
+        6.035
+      ],
+      "ram": [
+        3.481,
+        3.728
+      ],
+      "swap": [
+        0,
+        0
+      ],
+      "min_free_mib": 10955.0
+    },
+    "m8": {
+      "steps": 25,
+      "wall_s": 60.744,
+      "training_s": 44.217,
+      "replay_ok": true,
+      "window_rates": [
+        74798.71,
+        74850.51,
+        74860.39
+      ],
+      "mean_update_s": 1.75144,
+      "mean_input_ms": 0.3822,
+      "peak_allocated": 17143133696,
+      "peak_reserved": 19123929088,
+      "validation": [
+        1,
+        1.3913,
+        1.3913
+      ],
+      "save": [
+        2,
+        5.7352,
+        2.8676
+      ],
+      "restore": [
+        1,
+        1.2149,
+        1.2149
+      ],
+      "samples": 60,
+      "gpu": [
+        78.167,
+        99.0
+      ],
+      "watts": [
+        325.806,
+        402.91
+      ],
+      "temp": [
+        61.423,
+        67.3
+      ],
+      "used": [
+        20293.55,
+        21725.0
+      ],
+      "cpu": [
+        4.44,
+        11.973
+      ],
+      "ram": [
+        3.522,
+        3.983
+      ],
+      "swap": [
+        0,
+        0
+      ],
+      "min_free_mib": 2414.0
+    },
+    "m4-fused": {
+      "steps": 25,
+      "wall_s": 61.387,
+      "training_s": 44.104,
+      "replay_ok": true,
+      "window_rates": [
+        74867.04,
+        74817.56,
+        74797.44
+      ],
+      "mean_update_s": 1.75166,
+      "mean_input_ms": 0.4064,
+      "peak_allocated": 9723427328,
+      "peak_reserved": 10169090048,
+      "validation": [
+        1,
+        1.6557,
+        1.6557
+      ],
+      "save": [
+        2,
+        6.008,
+        3.004
+      ],
+      "restore": [
+        1,
+        1.4088,
+        1.4088
+      ],
+      "samples": 61,
+      "gpu": [
+        75.197,
+        99.0
+      ],
+      "watts": [
+        318.082,
+        398.08
+      ],
+      "temp": [
+        61.793,
+        67.7
+      ],
+      "used": [
+        12335.738,
+        13176.0
+      ],
+      "cpu": [
+        4.441,
+        12.956
+      ],
+      "ram": [
+        3.524,
+        3.944
+      ],
+      "swap": [
+        0,
+        0
+      ],
+      "min_free_mib": 10963.0
+    },
+    "m4-gqa": {
+      "steps": 25,
+      "wall_s": 60.192,
+      "training_s": 43.802,
+      "replay_ok": true,
+      "window_rates": [
+        75421.18,
+        75497.25,
+        75416.71
+      ],
+      "mean_update_s": 1.73732,
+      "mean_input_ms": 0.4405,
+      "peak_allocated": 9728357888,
+      "peak_reserved": 9913237504,
+      "validation": [
+        1,
+        1.4258,
+        1.4258
+      ],
+      "save": [
+        2,
+        5.407,
+        2.7035
+      ],
+      "restore": [
+        1,
+        1.4488,
+        1.4488
+      ],
+      "samples": 60,
+      "gpu": [
+        77.4,
+        99.0
+      ],
+      "watts": [
+        320.624,
+        398.33
+      ],
+      "temp": [
+        62.113,
+        67.5
+      ],
+      "used": [
+        12048.3,
+        12932.0
+      ],
+      "cpu": [
+        3.912,
+        5.524
+      ],
+      "ram": [
+        3.477,
+        3.787
+      ],
+      "swap": [
+        0,
+        0
+      ],
+      "min_free_mib": 11207.0
+    }
+  },
+  "offline_export": {
+    "probes": 19,
+    "max_absolute_logit_error": {
+      "wiki": 4.76837158203125e-06,
+      "books": 5.7220458984375e-06,
+      "qa": 5.7220458984375e-06,
+      "lessons": 5.7220458984375e-06,
+      "code": 4.76837158203125e-06,
+      "math": 4.76837158203125e-06,
+      "papers": 4.76837158203125e-06,
+      "abstracts": 4.76837158203125e-06
+    },
+    "greedy_probes": 3,
+    "max_new_tokens": 24
+  },
+  "verification": {
+    "replay_update": 2,
+    "process_restart_after": 25,
+    "branch_after": 384,
+    "scheduled_batches_verified": 1536,
+    "ordered_streams_match_mac": true,
+    "verified_checkpoints": 4
+  }
+}

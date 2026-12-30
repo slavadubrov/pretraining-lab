@@ -6,6 +6,7 @@ import os
 import platform
 import random
 import re
+import tempfile
 import time
 from hashlib import sha256
 from pathlib import Path
@@ -154,24 +155,44 @@ def validation_metrics(tok: Tokenizer, rows: list[str]) -> dict:
     }
 
 
-def shard(tok: Tokenizer, rows: list[str], path: Path, quota: int) -> dict:
-    stream = [1]
-    for row in rows:
-        stream.extend(encode(tok, row))
-        stream.append(2)
-    binary = np.asarray(stream, dtype="<u2").tobytes()
-    path.write_bytes(binary)
-    blocks, tail = divmod(len(stream) - 1, BLOCK)
+def write_stream(
+    tok: Tokenizer, rows: list[str], path: Path, *, start_id: int, block_size: int
+) -> dict:
+    """Write one document at a time and preserve an existing shard on failure."""
+    digest = sha256()
+    targets = 0
+    with tempfile.TemporaryDirectory(dir=path.parent) as tmp:
+        staged = Path(tmp) / path.name
+        with staged.open("wb") as stream:
+            first = start_id.to_bytes(2, "little")
+            stream.write(first)
+            digest.update(first)
+            for row in rows:
+                ids = encode(tok, row)
+                ids.append(2)
+                chunk = np.asarray(ids, dtype="<u2").tobytes()
+                stream.write(chunk)
+                digest.update(chunk)
+                targets += len(ids)
+        staged.replace(path)
+    blocks, tail = divmod(targets, block_size)
     return {
         "file": path.name,
-        "sha256": sha256(binary).hexdigest(),
+        "sha256": digest.hexdigest(),
         "documents": len(rows),
         "bytes": sum(len(s.encode()) for s in rows),
-        "targets": len(stream) - 1,
+        "targets": targets,
         "blocks": blocks,
         "dropped_tail": tail,
-        "shortage": {str(n): max(0, n * quota - blocks) for n in (4096, 16384)},
     }
+
+
+def shard(tok: Tokenizer, rows: list[str], path: Path, quota: int) -> dict:
+    result = write_stream(tok, rows, path, start_id=1, block_size=BLOCK)
+    result["shortage"] = {
+        str(n): max(0, n * quota - result["blocks"]) for n in (4096, 16384)
+    }
+    return result
 
 
 def prefer_small(small: dict, large: dict) -> bool:

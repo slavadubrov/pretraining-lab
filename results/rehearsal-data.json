@@ -1,0 +1,238 @@
+{
+  "schema": 1,
+  "steps": 512,
+  "length": 2048,
+  "inputs": {
+    "reserved": "6f83037c392cc403b9e3f1cb884c4750f845ce0dff3b2599375b7f9ca9a05c3f",
+    "wiki": "4be361001bc8ad9df76b6576eadee1972503afa13be688b943d4bff7e3f10f36",
+    "books": "c14a4abb08f60883eb812855ea7c48bb0f2054440189ac020b38c1d2d3a3ed57",
+    "qa": "d0dc1d07a335140c56813b294118a3799a930c5a67950f51e1a66d2299ff6d0c",
+    "lessons": "a919f95495f62749e16f0beaf62c09b87f2dd8dca6fe5f29485231995d4f80c3",
+    "code": "520508c290e8744bce867331f14f69cf3d54d28a3a240f9a24235806c53c152d",
+    "math": "f3240ffca83c7bb4f060863003218aef33f3f606d599eb08ba6fd5c4f28438f6",
+    "papers": "88609ce6d2937bfa9248c27fa4bae7f370c3aa17bc1d06ee2a341d53b94880f8",
+    "abstracts": "9fd57e29763617b2400d128570ea1887c7139286271fba932687cbcca259eea2"
+  },
+  "excluded_families": 2821,
+  "bpe": {
+    "fit_bytes": 67108864,
+    "fit_sha256": "5f577daaed4afd6867264ae5c656babf3c00818bedf1e4a39d8350bd82968748",
+    "16384": {
+      "sha256": "5caeaa8ab9a5f8789e45a63c9410a31dba9499ca8e51fefec6b0f1cd8b9467aa",
+      "validation": {
+        "wiki": {
+          "documents": 218,
+          "bytes": 1102414,
+          "ids": 267954,
+          "over_window": 32
+        },
+        "books": {
+          "documents": 12,
+          "bytes": 2189048,
+          "ids": 500284,
+          "over_window": 12
+        },
+        "qa": {
+          "documents": 1140,
+          "bytes": 2163658,
+          "ids": 542400,
+          "over_window": 8
+        },
+        "lessons": {
+          "documents": 392,
+          "bytes": 2019967,
+          "ids": 468603,
+          "over_window": 70
+        },
+        "code": {
+          "documents": 189,
+          "bytes": 604328,
+          "ids": 164995,
+          "over_window": 12
+        },
+        "math": {
+          "documents": 198,
+          "bytes": 448744,
+          "ids": 137070,
+          "over_window": 6
+        },
+        "papers": {
+          "documents": 11,
+          "bytes": 496257,
+          "ids": 114259,
+          "over_window": 11
+        },
+        "abstracts": {
+          "documents": 442,
+          "bytes": 357859,
+          "ids": 86437,
+          "over_window": 0
+        }
+      }
+    },
+    "32768": {
+      "sha256": "32240a2d261880438ad6da3234d07eb1228d63aefa9f85a9c3eb53c3ddf2b04f",
+      "validation": {
+        "wiki": {
+          "documents": 218,
+          "bytes": 1102414,
+          "ids": 246623,
+          "over_window": 28
+        },
+        "books": {
+          "documents": 12,
+          "bytes": 2189048,
+          "ids": 471651,
+          "over_window": 12
+        },
+        "qa": {
+          "documents": 1140,
+          "bytes": 2163658,
+          "ids": 517268,
+          "over_window": 8
+        },
+        "lessons": {
+          "documents": 392,
+          "bytes": 2019967,
+          "ids": 441570,
+          "over_window": 66
+        },
+        "code": {
+          "documents": 189,
+          "bytes": 604328,
+          "ids": 154236,
+          "over_window": 12
+        },
+        "math": {
+          "documents": 198,
+          "bytes": 448744,
+          "ids": 132195,
+          "over_window": 5
+        },
+        "papers": {
+          "documents": 11,
+          "bytes": 496257,
+          "ids": 108146,
+          "over_window": 11
+        },
+        "abstracts": {
+          "documents": 442,
+          "bytes": 357859,
+          "ids": 80327,
+          "over_window": 0
+        }
+      }
+    },
+    "vocab": 32768
+  },
+  "pools": {
+    "wiki": {
+      "blocks": 8192,
+      "by_source": {
+        "wiki": 8192
+      },
+      "duplicate_blocks_skipped": 0,
+      "documents": 21453,
+      "families": 21453,
+      "bytes": 126382960
+    },
+    "books": {
+      "blocks": 8192,
+      "by_source": {
+        "doab_filtered": 4096,
+        "project_gutenberg_filtered": 4096
+      },
+      "duplicate_blocks_skipped": 0,
+      "documents": 632,
+      "families": 632,
+      "bytes": 134282426
+    },
+    "qa": {
+      "blocks": 7168,
+      "by_source": {
+        "boardgames.stackexchange.com": 699,
+        "bricks.stackexchange.com": 225,
+        "chess.stackexchange.com": 474,
+        "coffee.stackexchange.com": 129,
+        "cooking.stackexchange.com": 698,
+        "crafts.stackexchange.com": 189,
+        "ell.stackexchange.com": 697,
+        "english.stackexchange.com": 697,
+        "gardening.stackexchange.com": 697,
+        "history.stackexchange.com": 532,
+        "outdoors.stackexchange.com": 375,
+        "travel.stackexchange.com": 697,
+        "woodworking.stackexchange.com": 362,
+        "writing.stackexchange.com": 697
+      },
+      "duplicate_blocks_skipped": 0,
+      "documents": 112011,
+      "families": 112011,
+      "bytes": 207701904
+    },
+    "lessons": {
+      "blocks": 1024,
+      "by_source": {
+        "libretexts_filtered": 512,
+        "pressbooks_filtered": 512
+      },
+      "duplicate_blocks_skipped": 0,
+      "documents": 3472,
+      "families": 63,
+      "bytes": 21275894
+    },
+    "code": {
+      "blocks": 4096,
+      "by_source": {
+        "code": 4096
+      },
+      "duplicate_blocks_skipped": 0,
+      "documents": 11956,
+      "families": 6208,
+      "bytes": 37055201
+    },
+    "math": {
+      "blocks": 1536,
+      "by_source": {
+        "math": 1536
+      },
+      "duplicate_blocks_skipped": 0,
+      "documents": 18074,
+      "families": 18074,
+      "bytes": 40227930
+    },
+    "papers": {
+      "blocks": 3072,
+      "by_source": {
+        "papers": 3072
+      },
+      "duplicate_blocks_skipped": 0,
+      "documents": 986,
+      "families": 986,
+      "bytes": 41771144
+    },
+    "abstracts": {
+      "blocks": 1536,
+      "by_source": {
+        "abstracts": 1536
+      },
+      "duplicate_blocks_skipped": 0,
+      "documents": 40600,
+      "families": 40600,
+      "bytes": 32953707
+    }
+  },
+  "sha256": {
+    "16384.json": "5caeaa8ab9a5f8789e45a63c9410a31dba9499ca8e51fefec6b0f1cd8b9467aa",
+    "abstracts.npy": "657866461ab13cc9084b19e3b8748cdc3c49c1341583a4441d55f7df8ec5b6e3",
+    "books.npy": "6b32a3439d2d83954efc006f94ad0df9f46af813be286c673b3a02d7534550f7",
+    "code.npy": "00e482697966a9aba77fb2d558d7d9274afe2789b826d8493e13c6bfcb3b192d",
+    "lessons.npy": "5d932ddac9e8a25a5233e0d157f29cd9c4e9bda094bc65e1011f2d61ce9d79b0",
+    "math.npy": "d98552a082c9b009c8bac875b5b4c7122f97620ac2257d6bbe0c067246ea60aa",
+    "papers.npy": "46bd27bcc11ab09d00324a4c3c4a4f9379f69268edd2d613b29cf8680774be50",
+    "qa.npy": "f3daabbfae8715b517540654d88d1b518dcb88f013d9b6cf00babaf413b70587",
+    "tokenizer.json": "32240a2d261880438ad6da3234d07eb1228d63aefa9f85a9c3eb53c3ddf2b04f",
+    "validation.json": "e468340ee2725570af9b5cae5084e5f2f92480108828442b811efedd569c58e7",
+    "wiki.npy": "fe02a0f5930ab2e1042bdc5dfbf3ff3941c6997271cac16d54cb6427f3342772"
+  }
+}
